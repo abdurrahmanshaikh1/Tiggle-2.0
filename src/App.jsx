@@ -1,13 +1,13 @@
 import React from 'react';
 import Navbar from './components/Navbar';
-import Hero from './components/Hero/Hero';
+import Hero from './components/hero/Hero';
 import FeaturesSection from './components/FeaturesSection';
 import Ingredients from './components/Ingredients';
 import BrandsShowcase from './components/BrandsShowcase';
 import Footer from './components/Footer';
-import CustomCursor from './hero/CustomCursor';
 import MakeHotChocolate from './components/MakeHotChocolate';
 import Services from './components/Services';
+import CustomCursor from './Cursor/CustomCursor';
 
 const App = () => {
   return (
