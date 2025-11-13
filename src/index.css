@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+body {
+  cursor: none !important;
+  overflow-x: hidden;
+  font-family: 'TT Chocolates', 'Montserrat', sans-serif;
+}
+
+/* Font-face  */
+@font-face {
+  font-family: 'TT Chocolates';
+  src: url('/fonts/TTChocolates-Regular.woff2') format('woff2'),
+       url('/fonts/TTChocolates-Regular.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}

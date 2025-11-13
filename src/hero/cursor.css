@@ -1,0 +1,66 @@
+:root {
+  --cursor-size: 28px;
+  --cursor-ring-color: rgba(168, 125, 75, 0.8);
+  --cursor-dot-color: #a87d4b;
+  --cursor-shadow: rgba(168, 125, 75, 0.5);
+  --cursor-scale-hover: 1.6;
+  --cursor-snap-distance: 60px;
+  --cursor-breath-duration: 3s;
+  --cursor-click-duration: 0.4s;
+}
+
+body {
+  cursor: none !important;
+}
+
+.custom-cursor-ring,
+.custom-cursor-dot {
+  position: fixed;
+  pointer-events: none;
+  border-radius: 50%;
+  will-change: transform, opacity;
+  top: 0;
+  left: 0;
+  z-index: 10000;
+}
+
+.custom-cursor-ring {
+  width: var(--cursor-size);
+  height: var(--cursor-size);
+  border: 2px solid var(--cursor-ring-color);
+  box-shadow: 0 0 8px 2px var(--cursor-shadow);
+  background: transparent;
+  opacity: 0.6;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  animation: pulseRing var(--cursor-breath-duration) ease-in-out infinite;
+}
+
+@keyframes pulseRing {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.3); opacity: 0.2; }
+}
+
+.custom-cursor-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--cursor-dot-color);
+  box-shadow: 0 0 8px 1px var(--cursor-shadow);
+  transition: transform 0.15s ease;
+}
+
+.custom-cursor-ripple {
+  border-radius: 50%;
+  border: 2px solid var(--cursor-ring-color);
+  background: var(--cursor-ring-color);
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  opacity: 0.4;
+  animation: rippleExpand var(--cursor-click-duration) ease forwards;
+}
+
+@keyframes rippleExpand {
+  0% { transform: scale(1); opacity: 0.4; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
